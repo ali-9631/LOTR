@@ -354,6 +354,4 @@ const transactions = [
   },
 ];
 
-module.exports = {
-  transactions,
-};
+export { transactions };
