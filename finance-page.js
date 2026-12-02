@@ -15,7 +15,7 @@ import {
   getAverageExpensePerCategory,
   removeTransactionById,
   findConsecutiveExpensiveMonths
-} from './finance.js';
+} from './finance/finance.js';
 
 // Format amounts
 function formatAmount(amount) {
