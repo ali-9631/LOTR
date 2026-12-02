@@ -25,6 +25,7 @@ function formatAmount(amount) {
 // Display financial summary
 function displaySummary() {
   const largestExpense = getLargestExpense();
+  const balance = getBalance();
 
   document.querySelector('#totalIncome').textContent =
     formatAmount(getTotalIncome());
@@ -32,8 +33,24 @@ function displaySummary() {
   document.querySelector('#totalExpenses').textContent =
     formatAmount(getTotalExpenses());
 
-  document.querySelector('#balance').textContent =
-    formatAmount(getBalance());
+  // Display balance and update its colour
+  const balanceElement = document.querySelector('#balance');
+
+  balanceElement.textContent = formatAmount(balance);
+
+  balanceElement.classList.remove(
+    'positive',
+    'negative',
+    'zero'
+  );
+
+  if (balance > 0) {
+    balanceElement.classList.add('positive');
+  } else if (balance < 0) {
+    balanceElement.classList.add('negative');
+  } else {
+    balanceElement.classList.add('zero');
+  }
 
   document.querySelector('#numberOfExpenses').textContent =
     getNumberOfExpenses();
@@ -64,8 +81,7 @@ function displayTransactions(list = transactions) {
       transaction.date,
       transaction.type,
       transaction.category,
-      transaction.description,
-      formatAmount(transaction.amount)
+      transaction.description
     ];
 
     for (const value of values) {
@@ -74,6 +90,17 @@ function displayTransactions(list = transactions) {
       row.append(cell);
     }
 
+    // Create a separate cell for the transaction amount
+    const amountCell = document.createElement('td');
+    amountCell.textContent = formatAmount(transaction.amount);
+
+    if (transaction.type === 'income') {
+      amountCell.classList.add('income-amount');
+    } else if (transaction.type === 'expense') {
+      amountCell.classList.add('expense-amount');
+    }
+
+    row.append(amountCell);
     transactionList.append(row);
   }
 }
@@ -183,8 +210,11 @@ document
   .addEventListener('click', () => {
     const amount = Number(document.querySelector('#amountSearch').value);
 
-    if (document.querySelector('#amountSearch').value === '' ||
-        !Number.isFinite(amount) || amount < 0) {
+    if (
+      document.querySelector('#amountSearch').value === '' ||
+      !Number.isFinite(amount) ||
+      amount < 0
+    ) {
       displayResults('#amountResults', ['Enter a valid amount.']);
       return;
     }
@@ -270,7 +300,11 @@ document
     const thresholdInput = document.querySelector('#expenseThreshold').value;
     const threshold = Number(thresholdInput);
 
-    if (thresholdInput === '' || !Number.isFinite(threshold) || threshold < 0) {
+    if (
+      thresholdInput === '' ||
+      !Number.isFinite(threshold) ||
+      threshold < 0
+    ) {
       displayResults('#expensiveMonthsResults', ['Enter a valid threshold.']);
       return;
     }
