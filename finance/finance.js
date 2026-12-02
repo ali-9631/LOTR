@@ -1,66 +1,38 @@
-const { transactions } = require('./data');
 
-//Add new transaction
-function addTransaction(newTransaction) {
-  transactions.push(newTransaction);
+import { transactions } from './data.js';
+
+// Add a new transaction
+function addTransaction(transaction) {
+  transactions.push(transaction);
 }
 
-//Sum all income
+// Calculate total income
 function getTotalIncome() {
-  let totalIncome = 0;
-
-  for (const { type, amount } of transactions) {
-    if (type === 'income') {
-      totalIncome += amount;
-    }
-  }
-
-  return totalIncome;
+  return transactions
+    .filter((transaction) => transaction.type === 'income')
+    .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
-//Sum all expenses
+// Calculate total expenses
 function getTotalExpenses() {
-  let totalExpenses = 0;
-
-  for (const { type, amount } of transactions) {
-    if (type === 'expense') {
-      totalExpenses += amount;
-    }
-  }
-
-  return totalExpenses;
+  return transactions
+    .filter((transaction) => transaction.type === 'expense')
+    .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
-//Sum all expenses, using reduce()
-function reduceTotalExpenses() {
-  return transactions.reduce((total, transaction) => {
-    if (transaction.type === 'expense') {
-      return total + transaction.amount;
-    }
-
-    return total;
-  }, 0);
-}
-
-//Calculate Balance
+// Calculate current balance
 function getBalance() {
   return getTotalIncome() - getTotalExpenses();
 }
 
-//Filter by category, using a loop
+// Get transactions belonging to a category
 function getTransactionsByCategory(category) {
-  const filteredTransactions = [];
-
-  for (const transaction of transactions) {
-    if (transaction.category === category) {
-      filteredTransactions.push(transaction);
-    }
-  }
-
-  return filteredTransactions;
+  return transactions.filter(
+    (transaction) => transaction.category === category
+  );
 }
 
-//Find highest expense amount
+// Find the largest expense
 function getLargestExpense() {
   let largestExpense = null;
 
@@ -76,321 +48,160 @@ function getLargestExpense() {
   return largestExpense;
 }
 
-//Extra: number of expenses
+// Count the number of expenses
 function getNumberOfExpenses() {
-  let number = 0;
-
-  for (const { type } of transactions) {
-    if (type === 'expense') {
-      number++;
-    }
-  }
-
-  return number;
-}
-
-//Extra: Filter above amount, using a loop
-function getTransactionsAbove(amount) {
-  let filtered = [];
+  let count = 0;
 
   for (const transaction of transactions) {
-    if (transaction.amount > amount) {
-      filtered.push(transaction);
+    if (transaction.type === 'expense') {
+      count++;
     }
   }
-  return filtered;
+
+  return count;
 }
 
-//Extra: Filter above amount, using filter()
-function filterTransactionsAbove(amount) {
-  return transactions.filter((transaction) => transaction.amount > amount);
+// Get transactions above a specified amount
+function getTransactionsAbove(amount) {
+  return transactions.filter(
+    (transaction) => transaction.amount > amount
+  );
 }
 
-//Extra: Average expense amount
+// Calculate average expense
 function getExpenseAverage() {
-  const numberOfExpenses = getNumberOfExpenses();
+  const expenses = transactions.filter(
+    (transaction) => transaction.type === 'expense'
+  );
 
-  if (numberOfExpenses === 0) {
+  if (expenses.length === 0) {
     return 0;
   }
 
-  return getTotalExpenses() / numberOfExpenses;
+  const total = expenses.reduce(
+    (sum, transaction) => sum + transaction.amount,
+    0
+  );
+
+  return total / expenses.length;
 }
 
-//Extra: return a new array with a 10% increase applied to every income amount
-function increaseIncomeWithLoop() {
-  let increased = [];
-
-  for (const transaction of transactions) {
-    if (transaction.type === 'income') {
-      const newTransaction = {
-        ...transaction,
-        amount: transaction.amount * 1.1,
-      };
-      increased.push(newTransaction);
-    } else {
-      increased.push({ ...transaction });
-    }
-  }
-
-  return increased;
-}
-
-//Extra: return a new array with a 20% increase applied to every income amount, using map()
-function increaseIncomeWithMap() {
-  return transactions.map((transaction) => {
-    if (transaction.type === 'income') {
-      return {
-        ...transaction,
-        amount: transaction.amount * 1.2,
-      };
-    }
-
-    return { ...transaction };
+// Get transactions within a date range
+function getTransactionsByDateRange(startDate, endDate) {
+  return transactions.filter((transaction) => {
+    const date = new Date(transaction.date);
+    return date >= new Date(startDate) && date <= new Date(endDate);
   });
 }
 
-//Display all transaction with formatting
-const chalk = require('chalk');
-
-function printAllTransactions() {
-  console.log(chalk.bold('💰 PERSONAL FINANCE TRACKER 💰'));
-  console.log('\nAll Transactions:');
-
-  for (const transaction of transactions) {
-    const type = transaction.type.toUpperCase();
-
-    const amount =
-      transaction.type === 'income'
-        ? chalk.green(`€${transaction.amount}`)
-        : chalk.red(`€${transaction.amount}`);
-
-    const category = chalk.yellow(transaction.category);
-
-    console.log(
-      `${transaction.id}. [${type}] ${transaction.description} - ${amount} (${category})`,
-    );
-  }
-}
-
-//Summary report
-function printSummary() {
-  const income = getTotalIncome();
-  const expenses = getTotalExpenses();
-  const balance = getBalance();
-  const largestExpense = getLargestExpense();
-  const numberOfTransactions = transactions.length;
-
-  console.log('\n' + chalk.bold('📊 FINANCIAL SUMMARY'));
-
-  console.log(chalk.bold(`Total Income: ${chalk.green(`€${income}`)}`));
-
-  console.log(chalk.bold(`Total Expenses: ${chalk.red(`€${expenses}`)}`));
-
-  const coloredBalance =
-    balance >= 0 ? chalk.cyan(`€${balance}`) : chalk.red(`€${balance}`);
-
-  console.log(chalk.bold(`Balance: ${coloredBalance}`));
-
-  console.log(chalk.bold(`\nNumber of Transactions: ${numberOfTransactions}`));
-
-  if (largestExpense !== null) {
-    console.log(
-      chalk.bold(
-        `Largest Expense: €${largestExpense.amount} - ${largestExpense.description}`,
-      ),
-    );
-  } else {
-    console.log('Largest Expense: No expenses found');
-  }
-}
-
-//Bonus: Search transactions by date range using slice()
-function getTransactionsByDateRange1(startDate, endDate) {
-  const startIndex = transactions.findIndex(
-    (transaction) => transaction.date >= startDate,
-  );
-
-  const endIndex = transactions.findIndex(
-    (transaction) => transaction.date > endDate,
-  );
-
-  return transactions.slice(
-    startIndex,
-    endIndex === -1 ? transactions.length : endIndex,
-  );
-}
-
-//Extra: Search transactions by date range using filter()
-function getTransactionsByDateRange2(startDate, endDate) {
-  return transactions.filter(
-    (transaction) =>
-      transaction.date >= startDate && transaction.date <= endDate,
-  );
-}
-
-//Bonus: Group transactions by month using nested objects
+// Group transactions by month
 function getTransactionsByMonth() {
-  const groupedTransactions = {};
+  const monthlyTransactions = {};
 
   for (const transaction of transactions) {
     const month = transaction.date.slice(0, 7);
 
-    if (!groupedTransactions[month]) {
-      groupedTransactions[month] = {
-        income: [],
-        expenses: [],
-      };
+    if (!monthlyTransactions[month]) {
+      monthlyTransactions[month] = [];
     }
 
-    if (transaction.type === 'income') {
-      groupedTransactions[month].income.push(transaction);
-    } else {
-      groupedTransactions[month].expenses.push(transaction);
-    }
+    monthlyTransactions[month].push(transaction);
   }
 
-  return groupedTransactions;
+  return monthlyTransactions;
 }
 
-//Bonus: Calculate average expense per category
+// Calculate average expense for each category
 function getAverageExpensePerCategory() {
   const categoryTotals = {};
+  const categoryCounts = {};
 
   for (const transaction of transactions) {
     if (transaction.type === 'expense') {
       const category = transaction.category;
 
-      if (!categoryTotals[category]) {
-        categoryTotals[category] = {
-          total: 0,
-          count: 0,
-        };
-      }
+      categoryTotals[category] =
+        (categoryTotals[category] || 0) + transaction.amount;
 
-      categoryTotals[category].total += transaction.amount;
-      categoryTotals[category].count++;
+      categoryCounts[category] =
+        (categoryCounts[category] || 0) + 1;
     }
   }
 
-  const categoryAverages = {};
+  const averages = {};
 
   for (const category in categoryTotals) {
-    categoryAverages[category] =
-      categoryTotals[category].total / categoryTotals[category].count;
+    averages[category] =
+      categoryTotals[category] / categoryCounts[category];
   }
 
-  return categoryAverages;
+  return averages;
 }
 
-//Bonus: Add ability to remove transactions by id
+// Remove a transaction by ID
 function removeTransactionById(id) {
-  const index = transactions.findIndex((transaction) => transaction.id === id);
+  const index = transactions.findIndex(
+    (transaction) => transaction.id === id
+  );
 
   if (index === -1) {
     return false;
   }
 
   transactions.splice(index, 1);
-
   return true;
 }
 
-//Bonus: Create a function that finds consecutive expensive months (use while loop)
+// Find consecutive months with expenses above a threshold
 function findConsecutiveExpensiveMonths(threshold) {
-  const monthlyExpenses = {};
+  const monthlyTransactions = getTransactionsByMonth();
+  const months = Object.keys(monthlyTransactions).sort();
 
-  // Calculate total expenses per month
-  for (const transaction of transactions) {
-    if (transaction.type === 'expense') {
-      const month = transaction.date.slice(0, 7);
+  const expensiveMonths = [];
 
-      if (!monthlyExpenses[month]) {
-        monthlyExpenses[month] = 0;
-      }
+  for (const month of months) {
+    const monthlyExpenses = monthlyTransactions[month]
+      .filter((transaction) => transaction.type === 'expense')
+      .reduce((total, transaction) => total + transaction.amount, 0);
 
-      monthlyExpenses[month] += transaction.amount;
+    if (monthlyExpenses > threshold) {
+      expensiveMonths.push(month);
     }
   }
 
-  const months = Object.keys(monthlyExpenses).sort();
+  const consecutiveMonths = [];
 
-  const result = [];
-  let currentGroup = [];
-  let i = 0;
+  for (let i = 0; i < expensiveMonths.length - 1; i++) {
+    const currentMonth = new Date(`${expensiveMonths[i]}-01`);
+    const nextMonth = new Date(`${expensiveMonths[i + 1]}-01`);
 
-  while (i < months.length) {
-    const month = months[i];
-    const total = monthlyExpenses[month];
+    const monthDifference =
+      (nextMonth.getFullYear() - currentMonth.getFullYear()) * 12 +
+      nextMonth.getMonth() - currentMonth.getMonth();
 
-    if (total > threshold) {
-      // Check whether this month follows the previous month
-      if (currentGroup.length > 0) {
-        const previousMonth = currentGroup[currentGroup.length - 1].month;
-
-        const previousDate = new Date(`${previousMonth}-01`);
-        const currentDate = new Date(`${month}-01`);
-
-        const isConsecutive =
-          (currentDate.getFullYear() === previousDate.getFullYear() &&
-            currentDate.getMonth() === previousDate.getMonth() + 1) ||
-          (currentDate.getFullYear() === previousDate.getFullYear() + 1 &&
-            previousDate.getMonth() === 11 &&
-            currentDate.getMonth() === 0);
-
-        if (!isConsecutive) {
-          if (currentGroup.length >= 2) {
-            result.push(currentGroup);
-          }
-
-          currentGroup = [];
-        }
-      }
-
-      currentGroup.push({
-        month,
-        totalExpenses: total,
-      });
-    } else {
-      if (currentGroup.length >= 2) {
-        result.push(currentGroup);
-      }
-
-      currentGroup = [];
+    if (monthDifference === 1) {
+      consecutiveMonths.push(expensiveMonths[i], expensiveMonths[i + 1]);
     }
-
-    i++;
   }
 
-  // Don't forget the final group
-  if (currentGroup.length >= 2) {
-    result.push(currentGroup);
-  }
-
-  return result;
+  return [...new Set(consecutiveMonths)];
 }
 
-module.exports = {
+// Export functions and transactions
+export {
   transactions,
   addTransaction,
   getTotalIncome,
   getTotalExpenses,
-  reduceTotalExpenses,
   getBalance,
   getTransactionsByCategory,
   getLargestExpense,
   getNumberOfExpenses,
   getTransactionsAbove,
-  filterTransactionsAbove,
   getExpenseAverage,
-  increaseIncomeWithLoop,
-  increaseIncomeWithMap,
-  printAllTransactions,
-  printSummary,
-  getTransactionsByDateRange1,
-  getTransactionsByDateRange2,
+  getTransactionsByDateRange,
   getTransactionsByMonth,
   getAverageExpensePerCategory,
   removeTransactionById,
-  findConsecutiveExpensiveMonths,
+  findConsecutiveExpensiveMonths
 };
