@@ -565,3 +565,19 @@ td:first-child {
   height: 100%;
   border: none;
 }
+
+/* ========================================
+   19. FINANCE TRACKER
+   ======================================== */
+
+.income-amount {
+  color: #22c55e;
+}
+
+.expense-amount {
+  color: #ef4444;
+}
+
+.balance-amount {
+  color: #06b6d4;
+}
