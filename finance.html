@@ -1,1 +1,263 @@
-//
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bilbo's Finance Tracker — LOTR</title>
+
+  <link href="style.css" rel="stylesheet">
+
+  <script type="module" src="finance/finance-page.js"></script>
+</head>
+
+<body>
+  <main>
+    <h1>Bilbo's Finance Tracker</h1>
+    <p>Financial records of Bilbo Baggins, Hobbiton.</p>
+
+    <p><a href="login.html">Back to LOTR</a></p>
+
+    <hr>
+
+    <!-- Financial Summary -->
+    <section>
+      <h2>Financial Summary</h2>
+
+      <p>Total Income: <strong id="totalIncome"></strong></p>
+      <p>Total Expenses: <strong id="totalExpenses"></strong></p>
+      <p>Current Balance: <strong id="balance"></strong></p>
+      <p>Number of Expenses: <strong id="numberOfExpenses"></strong></p>
+      <p>Average Expense: <strong id="expenseAverage"></strong></p>
+      <p>Largest Expense: <strong id="largestExpense"></strong></p>
+    </section>
+
+    <hr>
+
+    <!-- All Transactions -->
+    <section>
+      <h2>All Transactions</h2>
+
+      <label for="transactionSearch">Search description:</label>
+      <input
+        type="search"
+        id="transactionSearch"
+        placeholder="Search transactions..."
+      >
+
+      <label for="typeFilter">Transaction type:</label>
+      <select id="typeFilter">
+        <option value="all">All</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      <button id="resetFilters" type="button">Reset Filters</button>
+
+      <p id="transactionCount"></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="transactionList"></tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- Add Transaction -->
+    <section>
+      <h2>Add Transaction</h2>
+
+      <form id="addTransactionForm">
+        <p>
+          <label for="transactionType">Type:</label>
+          <select id="transactionType" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="transactionCategory">Category:</label>
+          <input
+            id="transactionCategory"
+            type="text"
+            placeholder="e.g. food, travel, book-income"
+            required
+          >
+        </p>
+
+        <p>
+          <label for="transactionAmount">Amount:</label>
+          <input
+            id="transactionAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required
+          >
+        </p>
+
+        <p>
+          <label for="transactionDescription">Description:</label>
+          <input
+            id="transactionDescription"
+            type="text"
+            required
+          >
+        </p>
+
+        <p>
+          <label for="transactionDate">Date:</label>
+          <input
+            id="transactionDate"
+            type="date"
+            required
+          >
+        </p>
+
+        <button type="submit">Add Transaction</button>
+      </form>
+
+      <p id="addTransactionMessage" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Remove Transaction -->
+    <section>
+      <h2>Remove Transaction</h2>
+
+      <form id="removeTransactionForm">
+        <label for="removeTransactionId">Transaction ID:</label>
+        <input
+          id="removeTransactionId"
+          type="number"
+          min="1"
+          step="1"
+          required
+        >
+
+        <button type="submit">Remove Transaction</button>
+      </form>
+
+      <p id="removeTransactionMessage" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Search by Category -->
+    <section>
+      <h2>Transactions by Category</h2>
+
+      <label for="categorySearch">Category:</label>
+      <input
+        id="categorySearch"
+        type="text"
+        placeholder="e.g. food"
+      >
+
+      <button id="categoryButton" type="button">Search Category</button>
+
+      <ul id="categoryResults"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Transactions Above Amount -->
+    <section>
+      <h2>Transactions Above an Amount</h2>
+
+      <label for="amountSearch">Minimum amount:</label>
+      <input
+        id="amountSearch"
+        type="number"
+        min="0"
+        step="0.01"
+      >
+
+      <button id="amountButton" type="button">Search Amount</button>
+
+      <ul id="amountResults"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Date Range -->
+    <section>
+      <h2>Transactions Between Dates</h2>
+
+      <p>
+        <label for="startDate">Start date:</label>
+        <input id="startDate" type="date">
+      </p>
+
+      <p>
+        <label for="endDate">End date:</label>
+        <input id="endDate" type="date">
+      </p>
+
+      <button id="dateRangeButton" type="button">Search Dates</button>
+
+      <ul id="dateRangeResults"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Monthly Transactions -->
+    <section>
+      <h2>Transactions by Month</h2>
+
+      <button id="monthlyButton" type="button">Show Monthly Transactions</button>
+
+      <div id="monthlyResults"></div>
+    </section>
+
+    <hr>
+
+    <!-- Average Expenses per Category -->
+    <section>
+      <h2>Average Expense per Category</h2>
+
+      <button id="categoryAverageButton" type="button">
+        Calculate Category Averages
+      </button>
+
+      <ul id="categoryAverageResults"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Consecutive Expensive Months -->
+    <section>
+      <h2>Consecutive Expensive Months</h2>
+
+      <label for="expenseThreshold">Monthly expense threshold:</label>
+      <input
+        id="expenseThreshold"
+        type="number"
+        min="0"
+        step="0.01"
+        value="300"
+      >
+
+      <button id="expensiveMonthsButton" type="button">
+        Find Expensive Months
+      </button>
+
+      <ul id="expensiveMonthsResults"></ul>
+    </section>
+
+  </main>
+</body>
+</html>
