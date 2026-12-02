@@ -566,18 +566,28 @@ td:first-child {
   border: none;
 }
 
+
 /* ========================================
    19. FINANCE TRACKER
    ======================================== */
 
+/* Income */
 .income-amount {
   color: #22c55e;
 }
 
+/* Expenses */
 .expense-amount {
   color: #ef4444;
 }
 
-.balance-amount {
+/* Positive or zero balance */
+.balance-amount.positive,
+.balance-amount.zero {
   color: #06b6d4;
+}
+
+/* Negative balance */
+.balance-amount.negative {
+  color: #ef4444;
 }
