@@ -192,7 +192,7 @@ document
 document
   .querySelector('#categoryButton')
   .addEventListener('click', () => {
-    const category = document.querySelector('#categorySearch').value.trim();
+    const category = document.querySelector('#categorySearch').value.trim().toLowerCase();
 
     const results = getTransactionsByCategory(category);
 
