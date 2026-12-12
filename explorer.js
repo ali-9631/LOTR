@@ -1,13 +1,6 @@
-
-// ========================================
 // WEATHER + MAP EXPLORER
-// Open-Meteo + Leaflet + OpenStreetMap
-// ========================================
 
-// ========================================
 // GENERAL STATUS MESSAGE
-// ========================================
-
 function setStatus(element, message, isError = false) {
   if (!element) return;
 
@@ -20,10 +13,7 @@ function setStatus(element, message, isError = false) {
   );
 }
 
-// ========================================
 // CITY SEARCH / GEOCODING
-// ========================================
-
 async function geocodeCity(city) {
   const url = new URL(
     "https://geocoding-api.open-meteo.com/v1/search"
@@ -55,10 +45,7 @@ async function geocodeCity(city) {
   return data.results[0];
 }
 
-// ========================================
 // WEATHER DESCRIPTION
-// ========================================
-
 function weatherDescription(code) {
   const descriptions = {
     0: ["Clear sky", "☀️"],
@@ -95,10 +82,7 @@ function weatherDescription(code) {
     ["Weather conditions unavailable", "🌡️"];
 }
 
-// ========================================
 // GET WEATHER DATA
-// ========================================
-
 async function getWeather(place) {
   const url = new URL(
     "https://api.open-meteo.com/v1/forecast"
@@ -128,10 +112,7 @@ async function getWeather(place) {
   return response.json();
 }
 
-// ========================================
 // DISPLAY WEATHER
-// ========================================
-
 function displayWeather(place, data) {
   const current = data.current;
 
@@ -207,10 +188,7 @@ function displayWeather(place, data) {
   );
 }
 
-// ========================================
 // WEATHER PAGE INITIALISATION
-// ========================================
-
 function initialiseWeather() {
   const weatherForm = document.getElementById("weatherForm");
 
@@ -255,10 +233,7 @@ function initialiseWeather() {
   searchWeather(weatherCity.value.trim() || "Amsterdam");
 }
 
-// ========================================
 // REAL-WORLD MAP
-// ========================================
-
 function initialiseWorldMap() {
   const mapElement = document.getElementById("worldMap");
 
@@ -357,10 +332,7 @@ function initialiseWorldMap() {
   setTimeout(() => worldMap.invalidateSize(), 100);
 }
 
-// ========================================
 // LOAD LEAFLET ONLY WHEN THE WORLD MAP EXISTS
-// ========================================
-
 function loadLeaflet() {
   const mapElement = document.getElementById("worldMap");
 
@@ -394,9 +366,6 @@ function loadLeaflet() {
   document.head.append(leafletScript);
 }
 
-// ========================================
-// START FEATURES FOR THE CURRENT PAGE
-// ========================================
 
 initialiseWeather();
 loadLeaflet();
