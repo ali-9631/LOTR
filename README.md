@@ -1,7 +1,19 @@
-# Learning Project
+# LOTR – Experimental Learning Project
 
-18 October 2026 - 02 December 2026
+**Project period:** 18 October – 2 December 2026
 
-with help from chatGPT.
+**Live project:** [View the website](https://ali-9631.github.io/LOTR/)
 
-Files were imported from a deleted repository.
+## About the project
+
+This is an experimental learning project built around the theme of *The Lord of the Rings*. It started during the early weeks of my software development journey, mainly for fun.
+
+## Development approach
+
+I started with HTML and basic CSS after completing beginner courses on Codecademy. The website gradually evolved as I continued learning JavaScript through Codecademy and Hack Your Future's Core Program (weeks 1–4).
+
+I used ChatGPT along the way for explanations, code generation and problem-solving.
+
+## Repository history
+
+Some files were imported from an earlier repository that has since been deleted.
