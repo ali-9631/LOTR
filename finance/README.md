@@ -1,1 +1,1 @@
-New feature demonstrating: Arrays, Loops, Objects, Manipulating Data Structures
+New feature demonstrating: Arrays, Loops, Objects and Manipulating Data Structures
