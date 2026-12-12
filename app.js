@@ -1,9 +1,7 @@
 
 import { onLogin } from "./login.js";
 
-// ========================================
 // LEAP YEAR APP
-// ========================================
 
 const yearInput = document.getElementById("yearInput");
 const yearMessage = document.getElementById("yearMessage");
@@ -59,9 +57,7 @@ if (yearInput && yearMessage) {
   });
 }
 
-// ========================================
 // CURRENCY CONVERTER APP
-// ========================================
 
 // Exchange rate: 1 EUR = 1.1643 USD.
 const EUR_USD_RATE = 1.1643;
@@ -139,9 +135,7 @@ if (
   });
 }
 
-// ========================================
 // LOGIN APP
-// ========================================
 
 const form = document.getElementById("loginForm");
 const usernameInput = document.getElementById("username");
