@@ -586,9 +586,7 @@ td:first-child {
 //NEW
 
 #financeApp,
-#readingListApp {
-  text-align: center;
-},
+#readingListApp,
 #weatherApp,
 #worldMapApp {
   grid-column: 1 / -1;
