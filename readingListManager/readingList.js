@@ -1,4 +1,3 @@
-```javascript
 import { books } from './data.js';
 
 // Add a new book
@@ -110,4 +109,3 @@ export {
   getReadBooksCount,
   getUnreadBooksCount
 };
-```
