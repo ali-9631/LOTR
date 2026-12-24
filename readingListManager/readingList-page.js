@@ -47,6 +47,12 @@ function displayBooks(list = books) {
     for (const value of values) {
       const cell = document.createElement('td');
       cell.textContent = value;
+
+if (value === 'Read' || value === 'Unread') {
+  cell.classList.add(
+    value === 'Read' ? 'book-status-read' : 'book-status-unread'
+  );
+}
       row.append(cell);
     }
 
