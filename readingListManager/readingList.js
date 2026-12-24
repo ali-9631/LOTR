@@ -2,6 +2,15 @@ import { books } from './data.js';
 
 // Add a new book
 function addBook(title, author, genre) {
+  // Prevent empty strings
+  if (
+    !title.trim() ||
+    !author.trim() ||
+    !genre.trim()
+  ) {
+    return false;
+  }
+
   // Prevent duplicate titles
   const alreadyExists = books.some(
     (book) =>
@@ -12,15 +21,15 @@ function addBook(title, author, genre) {
     return false;
   }
 
-  const newBook = {
-    id: books.length
-      ? Math.max(...books.map((book) => book.id)) + 1
-      : 1,
-    title,
-    author,
-    genre,
-    read: false
-  };
+const newBook = {
+  id: books.length
+    ? Math.max(...books.map((book) => book.id)) + 1
+    : 1,
+  title: title.trim(),
+  author: author.trim(),
+  genre: genre.trim(),
+  read: false
+};
 
   books.push(newBook);
   return true;
@@ -62,14 +71,16 @@ function getUnreadBooks() {
 // Get books by genre
 function getBooksByGenre(genre) {
   return books.filter(
-    (book) => book.genre.toLowerCase() === genre.toLowerCase()
+    (book) =>
+      book.genre.toLowerCase().includes(genre.trim().toLowerCase())
   );
 }
 
 // Get books by author
 function getBooksByAuthor(author) {
   return books.filter(
-    (book) => book.author.toLowerCase() === author.toLowerCase()
+    (book) =>
+      book.author.toLowerCase().includes(author.trim().toLowerCase())
   );
 }
 
