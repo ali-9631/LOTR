@@ -75,19 +75,24 @@ function displayTransactions(list = transactions) {
   for (const transaction of list) {
     const row = document.createElement('tr');
 
-    const values = [
-      transaction.id,
-      transaction.date,
-      transaction.type,
-      transaction.category,
-      transaction.description
-    ];
+const values = [
+  transaction.id,
+  transaction.date,
+  transaction.type,
+  transaction.category,
+  transaction.description
+];
 
-    for (const value of values) {
-      const cell = document.createElement('td');
-      cell.textContent = value;
-      row.append(cell);
-    }
+for (const [index, value] of values.entries()) {
+  const cell = document.createElement('td');
+  cell.textContent = value;
+
+  if (index === 2) {
+    cell.classList.add(`${transaction.type}-amount`);
+  }
+
+  row.append(cell);
+}
 
     // Create a separate cell for the transaction amount
     const amountCell = document.createElement('td');
