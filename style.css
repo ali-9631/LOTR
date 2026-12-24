@@ -583,8 +583,7 @@ td:first-child {
   color: #ef4444;
 }
 
-//NEW
-
+/*Reading List*/
 #financeApp,
 #readingListApp,
 #weatherApp,
@@ -603,7 +602,18 @@ td:first-child {
   color: #D6B86A;
 }
 
-/* LOTR-inspired book titles */
 .book-title {
-  color: #C0C8D0;
+  color: #D4AF37;
+}
+
+#totalBooks {
+  color: #D4AF37;
+}
+
+#readBooks {
+  color: #8FAF8F;
+}
+
+#unreadBooks {
+  color: #D6B86A;
 }
