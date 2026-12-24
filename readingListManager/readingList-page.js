@@ -1,4 +1,3 @@
-```javascript
 import {
   books,
   addBook,
@@ -311,4 +310,3 @@ document
 populateGenreFilter();
 displaySummary();
 displayBooks();
-```
