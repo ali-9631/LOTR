@@ -2,8 +2,6 @@
 
 Project period: 29 August – 24 December 2026
 
-[Preview](https://ali-9631.github.io/LOTR/)
-
 #### About the project
 
 This is an experimental learning project built around the theme of *The Lord of the Rings*. It started during the early weeks of my software development journey, mainly for fun.
