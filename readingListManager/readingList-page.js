@@ -31,7 +31,7 @@ function displayBooks(list = books) {
   bookList.replaceChildren();
 
   document.querySelector('#bookCount').textContent =
-    Showing ${list.length} books;
+    `Showing ${list.length} books`;
 
   for (const book of list) {
     const row = document.createElement('tr');
@@ -166,8 +166,8 @@ document
 
     document.querySelector('#removeBookMessage').textContent =
       removed
-        ? Book ${id} removed successfully.
-        : Book ${id} was not found.;
+        ? `Book ${id} removed successfully.`
+        : `Book ${id} was not found.`;
 
     event.target.reset();
 
@@ -190,8 +190,8 @@ document
 
     document.querySelector('#markAsReadMessage').textContent =
       marked
-        ? Book ${id} marked as read!
-        : Book ${id} was not found or is already read.;
+        ? `Book ${id} marked as read!`
+        : `Book ${id} was not found or is already read.`;
 
     event.target.reset();
 
@@ -208,7 +208,7 @@ document
     displayResults(
       '#unreadBooksList',
       unreadBooks.map((book) =>
-        ${book.title} — ${book.author}
+        `${book.title} — ${book.author}`
       )
     );
   });
@@ -232,7 +232,7 @@ document
     displayResults(
       '#genreResults',
       results.map((book) =>
-        ${book.title} — ${book.author}
+        `${book.title} — ${book.author}`
       )
     );
   });
@@ -256,7 +256,7 @@ document
     displayResults(
       '#authorResults',
       results.map((book) =>
-        ${book.title} — ${book.genre}
+        `${book.title} — ${book.genre}`
       )
     );
   });
