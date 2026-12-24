@@ -1,8 +1,8 @@
 # 🧙‍♂️ LOTR – Experimental Learning Project
 
-**Project period:** 29 August – 24 December 2026
+Project period: 29 August – 24 December 2026
 
-**Live project:** [View the website](https://ali-9631.github.io/LOTR/)
+[Preview](https://ali-9631.github.io/LOTR/)
 
 #### About the project
 
