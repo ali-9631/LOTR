@@ -567,16 +567,6 @@ td:first-child {
   color: #22c55e;
 }
 
-/* 20. FIX APP LAYOUT */
-#financeApp,
-#weatherApp,
-#worldMapApp {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
 /* Expenses */
 .expense-amount {
   color: #ef4444;
