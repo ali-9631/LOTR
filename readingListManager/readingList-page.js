@@ -36,23 +36,32 @@ function displayBooks(list = books) {
   for (const book of list) {
     const row = document.createElement('tr');
 
-    const values = [
-      book.id,
-      book.title,
-      book.author,
-      book.genre,
-      book.read ? 'Read' : 'Unread'
-    ];
+const values = [
+  book.id,
+  book.title,
+  book.author,
+  book.genre
+];
 
-    for (const value of values) {
-      const cell = document.createElement('td');
-      cell.textContent = value;
-      row.append(cell);
-    }
-
-    bookList.append(row);
-  }
+for (const value of values) {
+  const cell = document.createElement('td');
+  cell.textContent = value;
+  row.append(cell);
 }
+
+// Reading status
+const statusCell = document.createElement('td');
+const status = document.createElement('span');
+
+status.classList.add(
+  'book-status',
+  book.read ? 'read' : 'unread'
+);
+
+status.textContent = book.read ? 'Read' : 'Unread';
+
+statusCell.append(status);
+row.append(statusCell);
 
 // Populate genre filter
 function populateGenreFilter() {
