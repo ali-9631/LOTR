@@ -44,17 +44,24 @@ function displayBooks(list = books) {
       book.read ? 'Read' : 'Unread'
     ];
 
-    for (const value of values) {
-      const cell = document.createElement('td');
-      cell.textContent = value;
+for (const value of values) {
+  const cell = document.createElement('td');
+  cell.textContent = value;
 
-if (value === 'Read' || value === 'Unread') {
-  cell.classList.add(
-    value === 'Read' ? 'book-status-read' : 'book-status-unread'
-  );
+  // Style book titles
+  if (value === book.title) {
+    cell.classList.add('book-title');
+  }
+
+  // Style reading status
+  if (value === 'Read' || value === 'Unread') {
+    cell.classList.add(
+      value === 'Read' ? 'book-status-read' : 'book-status-unread'
+    );
+  }
+
+  row.append(cell);
 }
-      row.append(cell);
-    }
 
     bookList.append(row);
   }
