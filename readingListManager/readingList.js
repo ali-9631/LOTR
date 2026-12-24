@@ -2,6 +2,15 @@ import { books } from './data.js';
 
 // Add a new book
 function addBook(title, author, genre) {
+   // Validate input types
+  if (
+    typeof title !== 'string' ||
+    typeof author !== 'string' ||
+    typeof genre !== 'string'
+  ) {
+    return false;
+  }
+  
   // Prevent empty strings
   if (
     !title.trim() ||
