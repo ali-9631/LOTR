@@ -595,20 +595,3 @@ td:first-child {
   box-sizing: border-box;
 }
 
-/* Reading List — Book Status */
-
-.book-status.read {
-  color: #8FAF8F;
-  font-weight: bold;
-}
-
-.book-status.unread {
-  color: #D28D78;
-  font-weight: bold;
-}
-
-/* Featured book / accent */
-.featured-book {
-  color: #6FA6A0;
-}
-
