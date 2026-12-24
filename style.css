@@ -596,7 +596,9 @@ td:first-child {
 //NEW
 
 #financeApp,
-#readingListApp,
+#readingListApp {
+  text-align: center;
+},
 #weatherApp,
 #worldMapApp {
   grid-column: 1 / -1;
@@ -605,6 +607,4 @@ td:first-child {
   box-sizing: border-box;
 }
 
-#readingListApp {
-  text-align: center;
-}
+
