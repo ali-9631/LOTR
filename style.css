@@ -584,8 +584,8 @@ td:first-child {
 }
 
 /*Reading List*/
-#financeApp,
 #readingListApp,
+#financeApp,
 #weatherApp,
 #worldMapApp {
   grid-column: 1 / -1;
