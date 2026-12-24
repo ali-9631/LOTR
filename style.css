@@ -595,3 +595,13 @@ td:first-child {
   box-sizing: border-box;
 }
 
+.book-status-read {
+  color: #8FAF8F;
+  font-weight: bold;
+}
+
+.book-status-unread {
+  color: #D28D78;
+  font-weight: bold;
+}
+
