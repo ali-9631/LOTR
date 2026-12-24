@@ -607,3 +607,21 @@ td:first-child {
 .book-title {
   color: #C0C8D0;
 }
+
+/* Total books — Rivendell silver */
+#totalBooks {
+  color: #C0C8D0;
+  font-weight: bold;
+}
+
+/* Books read — Forest green */
+#readBooks {
+  color: #8FAF8F;
+  font-weight: bold;
+}
+
+/* Books unread — Elven gold */
+#unreadBooks {
+  color: #D6B86A;
+  font-weight: bold;
+}
