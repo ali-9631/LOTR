@@ -597,11 +597,9 @@ td:first-child {
 
 .book-status-read {
   color: #8FAF8F;
-  font-weight: bold;
 }
 
 .book-status-unread {
-  color: #D28D78;
-  font-weight: bold;
+  color: #8299B5;
 }
 
