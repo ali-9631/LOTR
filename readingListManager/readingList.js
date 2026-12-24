@@ -1,8 +1,18 @@
-
+```javascript
 import { books } from './data.js';
 
 // Add a new book
 function addBook(title, author, genre) {
+  // Prevent duplicate titles
+  const alreadyExists = books.some(
+    (book) =>
+      book.title.trim().toLowerCase() === title.trim().toLowerCase()
+  );
+
+  if (alreadyExists) {
+    return false;
+  }
+
   const newBook = {
     id: books.length
       ? Math.max(...books.map((book) => book.id)) + 1
@@ -12,15 +22,6 @@ function addBook(title, author, genre) {
     genre,
     read: false
   };
-
-  // Prevent duplicate titles
-  const alreadyExists = books.some(
-    (book) => book.title.toLowerCase() === title.toLowerCase()
-  );
-
-  if (alreadyExists) {
-    return false;
-  }
 
   books.push(newBook);
   return true;
@@ -109,3 +110,4 @@ export {
   getReadBooksCount,
   getUnreadBooksCount
 };
+```
