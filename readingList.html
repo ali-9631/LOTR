@@ -1,1 +1,211 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <title>Frodo's Reading List — LOTR</title>
+
+  <link href="style.css" rel="stylesheet">
+
+  <script type="module" src="readingListManager/readingList-page.js"></script>
+</head>
+
+<body>
+  <main>
+    <h1>Frodo's Reading List Manager</h1>
+    <p>Books, manuscripts and maps from Middle-earth.</p>
+
+    <p><a href="login.html">Back to LOTR</a></p>
+
+    <hr>
+
+    <!-- Reading List Summary -->
+    <section>
+      <h2>Reading List Summary</h2>
+
+      <p>Total Books: <strong id="totalBooks"></strong></p>
+      <p>Books Read: <strong id="readBooks"></strong></p>
+      <p>Books Unread: <strong id="unreadBooks"></strong></p>
+    </section>
+
+    <hr>
+
+    <!-- All Books -->
+    <section>
+      <h2>All Books</h2>
+
+      <label for="bookSearch">Search by title:</label>
+      <input
+        id="bookSearch"
+        type="search"
+        placeholder="Search books..."
+      >
+
+      <label for="genreFilter">Filter by genre:</label>
+      <select id="genreFilter">
+        <option value="all">All Genres</option>
+      </select>
+
+      <label for="readFilter">Reading status:</label>
+      <select id="readFilter">
+        <option value="all">All</option>
+        <option value="read">Read</option>
+        <option value="unread">Unread</option>
+      </select>
+
+      <button id="resetFilters" type="button">
+        Reset Filters
+      </button>
+
+      <p id="bookCount"></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="bookList"></tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- Add Book -->
+    <section>
+      <h2>Add a Book</h2>
+
+      <form id="addBookForm">
+        <p>
+          <label for="bookTitle">Title:</label>
+          <input id="bookTitle" type="text" required>
+        </p>
+
+        <p>
+          <label for="bookAuthor">Author:</label>
+          <input id="bookAuthor" type="text" required>
+        </p>
+
+        <p>
+          <label for="bookGenre">Genre:</label>
+          <input id="bookGenre" type="text" required>
+        </p>
+
+        <button type="submit">Add Book</button>
+      </form>
+
+      <p id="addBookMessage" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Remove Book -->
+    <section>
+      <h2>Remove a Book</h2>
+
+      <form id="removeBookForm">
+        <label for="removeBookId">Book ID:</label>
+
+        <input
+          id="removeBookId"
+          type="number"
+          min="1"
+          step="1"
+          required
+        >
+
+        <button type="submit">Remove Book</button>
+      </form>
+
+      <p id="removeBookMessage" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Mark as Read -->
+    <section>
+      <h2>Mark a Book as Read</h2>
+
+      <form id="markAsReadForm">
+        <label for="markBookId">Book ID:</label>
+
+        <input
+          id="markBookId"
+          type="number"
+          min="1"
+          step="1"
+          required
+        >
+
+        <button type="submit">Mark as Read</button>
+      </form>
+
+      <p id="markAsReadMessage" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Unread Books -->
+    <section>
+      <h2>Unread Books</h2>
+
+      <button id="unreadBooksButton" type="button">
+        Show Unread Books
+      </button>
+
+      <ul id="unreadBooksList"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Search by Genre -->
+    <section>
+      <h2>Books by Genre</h2>
+
+      <label for="genreSearch">Genre:</label>
+
+      <input
+        id="genreSearch"
+        type="text"
+        placeholder="e.g. History"
+      >
+
+      <button id="genreButton" type="button">
+        Search Genre
+      </button>
+
+      <ul id="genreResults"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Search by Author -->
+    <section>
+      <h2>Books by Author</h2>
+
+      <label for="authorSearch">Author:</label>
+
+      <input
+        id="authorSearch"
+        type="text"
+        placeholder="e.g. Bilbo Baggins"
+      >
+
+      <button id="authorButton" type="button">
+        Search Author
+      </button>
+
+      <ul id="authorResults"></ul>
+    </section>
+
+  </main>
+</body>
+</html>
+```
