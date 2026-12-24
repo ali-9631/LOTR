@@ -604,3 +604,7 @@ td:first-child {
   min-width: 0;
   box-sizing: border-box;
 }
+
+#readingListApp {
+  text-align: center;
+}
