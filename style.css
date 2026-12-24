@@ -617,3 +617,8 @@ td:first-child {
 #unreadBooks {
   color: #D6B86A;
 }
+
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
