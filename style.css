@@ -583,6 +583,24 @@ td:first-child {
   color: #ef4444;
 }
 
+/*all transactions*/
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table {
+  white-space: nowrap;
+}
+
+.income-amount {
+  color: green;
+}
+
+.expense-amount {
+  color: red;
+}
+
 /*Reading List*/
 #readingListApp,
 #financeApp,
@@ -616,13 +634,4 @@ td:first-child {
 
 #unreadBooks {
   color: #D6B86A;
-}
-/*Finance: all transactions*/
-.table-container {
-  overflow-x: auto;
-  width: 100%;
-}
-
-table {
-  white-space: nowrap;
 }
