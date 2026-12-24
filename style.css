@@ -617,8 +617,12 @@ td:first-child {
 #unreadBooks {
   color: #D6B86A;
 }
-
+/*Finance: all transactions*/
 .table-container {
   overflow-x: auto;
   width: 100%;
+}
+
+table {
+  white-space: nowrap;
 }
