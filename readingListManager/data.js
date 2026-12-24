@@ -26,7 +26,7 @@ const books = [
     title: 'The Tale of Aragorn and Arwen',
     author: 'Barahir',
     genre: 'Romance',
-    read: true
+    read: false
   },
   {
     id: 5,
