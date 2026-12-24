@@ -8,7 +8,7 @@ This is an experimental learning project built around the theme of *The Lord of 
 
 #### Development approach
 
-I started with HTML and basic CSS after completing beginner courses on Codecademy. The website gradually evolved as I continued learning JavaScript through Codecademy and Hack Your Future's Core Program (weeks 1–4).
+I started with HTML and basic CSS after completing beginner courses on Codecademy. The website gradually evolved as I continued learning JavaScript through Codecademy and Hack Your Future's Core Program (weeks 1–6).
 
 I used ChatGPT along the way for explanations, code generation and problem-solving.
 
