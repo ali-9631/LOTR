@@ -22,7 +22,7 @@ if (logoutButton) {
     sessionStorage.removeItem("lotrLoggedIn");
     sessionStorage.removeItem("lotrUsername");
 
-    window.location.replace("./login.html");
+    window.location.replace("./index.html");
   });
 }
 
