@@ -83,13 +83,6 @@ const books = [
     author: 'Beren Erchamion',
     genre: 'Poetry',
     read: false
-  },
-  {
-    id: 13,
-    title: 'Random',
-    author: 'Random',
-    genre: 'Random',
-    read: false
   }
 ];
 
