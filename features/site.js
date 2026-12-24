@@ -10,7 +10,7 @@ if (!loggedIn) {
     "./" + currentPage + window.location.search + window.location.hash;
 
   window.location.replace(
-    "./login.html?next=" + encodeURIComponent(nextPage)
+    "./index.html?next=" + encodeURIComponent(nextPage)
   );
 }
 
