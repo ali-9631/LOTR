@@ -19,7 +19,7 @@ import {
 
 // Format amounts
 function formatAmount(amount) {
-  return `${amount.toFixed(2)} gold coins`;
+  return `${amount.toFixed(2)} coins`;
 }
 
 // Display financial summary
