@@ -17,9 +17,8 @@ import {
   findConsecutiveExpensiveMonths
 } from './finance.js';
 
-// Format amounts
 function formatAmount(amount) {
-  return `${amount.toString()} coins`;
+  return `${Number(amount.toFixed(2)).toString()} coins`;
 }
 
 // Display financial summary
