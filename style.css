@@ -592,3 +592,15 @@ td:first-child {
 .balance-amount.negative {
   color: #ef4444;
 }
+
+//NEW
+
+#financeApp,
+#readingListApp,
+#weatherApp,
+#worldMapApp {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
