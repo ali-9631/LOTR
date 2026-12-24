@@ -152,7 +152,7 @@ function getSafeDestination() {
     return next;
   }
 
-  return "./index.html";
+  return "./home.html";
 }
 
 // Redirect users who are already logged in.
