@@ -593,6 +593,11 @@ table {
   white-space: nowrap;
 }
 
+th:nth-child(2),
+td:nth-child(2) {
+  padding-right: 20px;
+}
+
 /*Reading List*/
 #readingListApp,
 #financeApp,
