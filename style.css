@@ -593,14 +593,6 @@ table {
   white-space: nowrap;
 }
 
-.income-amount {
-  color: green;
-}
-
-.expense-amount {
-  color: red;
-}
-
 /*Reading List*/
 #readingListApp,
 #financeApp,
