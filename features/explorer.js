@@ -6,32 +6,25 @@ function setStatus(element, message, isError = false) {
 
   element.textContent = message;
 
-  element.classList.toggle("error", isError);
-  element.classList.toggle(
-    "success",
-    !isError && message.length > 0
-  );
+  element.classList.toggle('error', isError);
+  element.classList.toggle('success', !isError && message.length > 0);
 }
 
 // CITY SEARCH / GEOCODING
 async function geocodeCity(city) {
-  const url = new URL(
-    "https://geocoding-api.open-meteo.com/v1/search"
-  );
+  const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
 
   url.search = new URLSearchParams({
     name: city,
-    count: "1",
-    language: "en",
-    format: "json"
+    count: '1',
+    language: 'en',
+    format: 'json',
   });
 
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(
-      "The location service is unavailable. Please try again."
-    );
+    throw new Error('The location service is unavailable. Please try again.');
   }
 
   const data = await response.json();
@@ -48,65 +41,60 @@ async function geocodeCity(city) {
 // WEATHER DESCRIPTION
 function weatherDescription(code) {
   const descriptions = {
-    0: ["Clear sky", "☀️"],
-    1: ["Mainly clear", "🌤️"],
-    2: ["Partly cloudy", "⛅"],
-    3: ["Overcast", "☁️"],
-    45: ["Fog", "🌫️"],
-    48: ["Depositing rime fog", "🌫️"],
-    51: ["Light drizzle", "🌦️"],
-    53: ["Drizzle", "🌦️"],
-    55: ["Dense drizzle", "🌧️"],
-    56: ["Freezing drizzle", "🌧️"],
-    57: ["Heavy freezing drizzle", "🌧️"],
-    61: ["Light rain", "🌦️"],
-    63: ["Rain", "🌧️"],
-    65: ["Heavy rain", "🌧️"],
-    66: ["Freezing rain", "🌧️"],
-    67: ["Heavy freezing rain", "🌧️"],
-    71: ["Light snow", "🌨️"],
-    73: ["Snow", "🌨️"],
-    75: ["Heavy snow", "❄️"],
-    77: ["Snow grains", "❄️"],
-    80: ["Rain showers", "🌦️"],
-    81: ["Rain showers", "🌧️"],
-    82: ["Violent rain showers", "⛈️"],
-    85: ["Snow showers", "🌨️"],
-    86: ["Heavy snow showers", "❄️"],
-    95: ["Thunderstorm", "⛈️"],
-    96: ["Thunderstorm with hail", "⛈️"],
-    99: ["Severe thunderstorm with hail", "⛈️"]
+    0: ['Clear sky', '☀️'],
+    1: ['Mainly clear', '🌤️'],
+    2: ['Partly cloudy', '⛅'],
+    3: ['Overcast', '☁️'],
+    45: ['Fog', '🌫️'],
+    48: ['Depositing rime fog', '🌫️'],
+    51: ['Light drizzle', '🌦️'],
+    53: ['Drizzle', '🌦️'],
+    55: ['Dense drizzle', '🌧️'],
+    56: ['Freezing drizzle', '🌧️'],
+    57: ['Heavy freezing drizzle', '🌧️'],
+    61: ['Light rain', '🌦️'],
+    63: ['Rain', '🌧️'],
+    65: ['Heavy rain', '🌧️'],
+    66: ['Freezing rain', '🌧️'],
+    67: ['Heavy freezing rain', '🌧️'],
+    71: ['Light snow', '🌨️'],
+    73: ['Snow', '🌨️'],
+    75: ['Heavy snow', '❄️'],
+    77: ['Snow grains', '❄️'],
+    80: ['Rain showers', '🌦️'],
+    81: ['Rain showers', '🌧️'],
+    82: ['Violent rain showers', '⛈️'],
+    85: ['Snow showers', '🌨️'],
+    86: ['Heavy snow showers', '❄️'],
+    95: ['Thunderstorm', '⛈️'],
+    96: ['Thunderstorm with hail', '⛈️'],
+    99: ['Severe thunderstorm with hail', '⛈️'],
   };
 
-  return descriptions[code] ||
-    ["Weather conditions unavailable", "🌡️"];
+  return descriptions[code] || ['Weather conditions unavailable', '🌡️'];
 }
 
 // GET WEATHER DATA
 async function getWeather(place) {
-  const url = new URL(
-    "https://api.open-meteo.com/v1/forecast"
-  );
+  const url = new URL('https://api.open-meteo.com/v1/forecast');
 
   url.search = new URLSearchParams({
     latitude: String(place.latitude),
     longitude: String(place.longitude),
 
     current:
-      "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",
+      'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m',
 
-    hourly: "temperature_2m,weather_code",
+    hourly: 'temperature_2m,weather_code',
 
-    forecast_days: "1",
-    timezone: "auto"
+    forecast_days: '1',
+    timezone: 'auto',
   });
 
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(
-      "Weather data is temporarily unavailable."
-    );
+    throw new Error('Weather data is temporarily unavailable.');
   }
 
   return response.json();
@@ -116,93 +104,82 @@ async function getWeather(place) {
 function displayWeather(place, data) {
   const current = data.current;
 
-  const [description, icon] =
-    weatherDescription(current.weather_code);
+  const [description, icon] = weatherDescription(current.weather_code);
 
-  const cityLabel = [
-    place.name,
-    place.admin1,
-    place.country
-  ]
+  const cityLabel = [place.name, place.admin1, place.country]
     .filter(Boolean)
-    .join(", ");
+    .join(', ');
 
-  document.getElementById("weatherPlace").textContent =
-    cityLabel;
+  document.getElementById('weatherPlace').textContent = cityLabel;
 
-  document.getElementById("weatherDescription").textContent =
-    description;
+  document.getElementById('weatherDescription').textContent = description;
 
-  document.getElementById("weatherIcon").textContent =
-    icon;
+  document.getElementById('weatherIcon').textContent = icon;
 
-  document.getElementById("weatherTemperature").textContent =
+  document.getElementById('weatherTemperature').textContent =
     `${Math.round(current.temperature_2m)}°C`;
 
-  document.getElementById("weatherFeelsLike").textContent =
+  document.getElementById('weatherFeelsLike').textContent =
     `${Math.round(current.apparent_temperature)}°C`;
 
-  document.getElementById("weatherHumidity").textContent =
+  document.getElementById('weatherHumidity').textContent =
     `${current.relative_humidity_2m}%`;
 
-  document.getElementById("weatherWind").textContent =
+  document.getElementById('weatherWind').textContent =
     `${Math.round(current.wind_speed_10m)} km/h`;
 
   // Use the location's own local time from the API.
-  const hourly = document.getElementById("hourlyForecast");
+  const hourly = document.getElementById('hourlyForecast');
 
   hourly.replaceChildren();
 
   const futureIndexes = data.hourly.time
     .map((time, index) => ({ time, index }))
-    .filter(item => item.time >= current.time)
+    .filter((item) => item.time >= current.time)
     .slice(0, 5);
 
   futureIndexes.forEach(({ time, index }) => {
-    const [hourDescription, hourIcon] =
-      weatherDescription(data.hourly.weather_code[index]);
+    const [hourDescription, hourIcon] = weatherDescription(
+      data.hourly.weather_code[index]
+    );
 
-    const item = document.createElement("div");
-    item.className = "hour-item";
+    const item = document.createElement('div');
+    item.className = 'hour-item';
 
-    const hour = document.createElement("span");
+    const hour = document.createElement('span');
     hour.textContent = time.slice(11, 16);
 
-    const symbol = document.createElement("span");
+    const symbol = document.createElement('span');
     symbol.textContent = hourIcon;
-    symbol.setAttribute("aria-label", hourDescription);
+    symbol.setAttribute('aria-label', hourDescription);
 
-    const temperature = document.createElement("strong");
-    temperature.textContent =
-      `${Math.round(data.hourly.temperature_2m[index])}°`;
+    const temperature = document.createElement('strong');
+    temperature.textContent = `${Math.round(data.hourly.temperature_2m[index])}°`;
 
     item.append(hour, symbol, temperature);
     hourly.append(item);
   });
 
-  document.getElementById("weatherCard").hidden = false;
+  document.getElementById('weatherCard').hidden = false;
 
   setStatus(
-    document.getElementById("weatherMessage"),
+    document.getElementById('weatherMessage'),
     `Updated weather for ${cityLabel}.`
   );
 }
 
 // WEATHER PAGE INITIALISATION
 function initialiseWeather() {
-  const weatherForm = document.getElementById("weatherForm");
+  const weatherForm = document.getElementById('weatherForm');
 
   if (!weatherForm) return;
 
-  const weatherCity = document.getElementById("weatherCity");
-  const weatherMessage = document.getElementById("weatherMessage");
-  const weatherCard = document.getElementById("weatherCard");
+  const weatherCity = document.getElementById('weatherCity');
+  const weatherMessage = document.getElementById('weatherMessage');
+  const weatherCard = document.getElementById('weatherCard');
 
   async function searchWeather(city) {
-    setStatus(
-      weatherMessage,
-      "Looking up the city and fetching weather…"
-    );
+    setStatus(weatherMessage, 'Looking up the city and fetching weather…');
 
     weatherCard.hidden = true;
 
@@ -212,15 +189,11 @@ function initialiseWeather() {
 
       displayWeather(place, data);
     } catch (error) {
-      setStatus(
-        weatherMessage,
-        error.message || "Something went wrong.",
-        true
-      );
+      setStatus(weatherMessage, error.message || 'Something went wrong.', true);
     }
   }
 
-  weatherForm.addEventListener("submit", event => {
+  weatherForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const city = weatherCity.value.trim();
@@ -230,101 +203,74 @@ function initialiseWeather() {
     }
   });
 
-  searchWeather(weatherCity.value.trim() || "Amsterdam");
+  searchWeather(weatherCity.value.trim() || 'Amsterdam');
 }
 
 // REAL-WORLD MAP
 function initialiseWorldMap() {
-  const mapElement = document.getElementById("worldMap");
+  const mapElement = document.getElementById('worldMap');
 
   if (!mapElement) return;
 
-  const mapMessage = document.getElementById("mapMessage");
+  const mapMessage = document.getElementById('mapMessage');
 
   if (!window.L) {
     setStatus(
       mapMessage,
-      "The map library did not load. Check your internet connection and refresh.",
+      'The map library did not load. Check your internet connection and refresh.',
       true
     );
     return;
   }
 
-  const worldMap = L.map(mapElement).setView(
-    [52.3676, 4.9041],
-    6
-  );
+  const worldMap = L.map(mapElement).setView([52.3676, 4.9041], 6);
 
-  L.tileLayer(
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
-    }
-  ).addTo(worldMap);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+  }).addTo(worldMap);
 
-  const cityMarker = L.marker([
-    52.3676,
-    4.9041
-  ])
+  const cityMarker = L.marker([52.3676, 4.9041])
     .addTo(worldMap)
-    .bindPopup("Amsterdam")
+    .bindPopup('Amsterdam')
     .openPopup();
 
-  setStatus(
-    mapMessage,
-    "Map ready. Search for a city to explore."
-  );
+  setStatus(mapMessage, 'Map ready. Search for a city to explore.');
 
-  const mapSearchForm =
-    document.getElementById("mapSearchForm");
+  const mapSearchForm = document.getElementById('mapSearchForm');
 
-  const mapCity = document.getElementById("mapCity");
+  const mapCity = document.getElementById('mapCity');
 
   if (!mapSearchForm || !mapCity) return;
 
-  mapSearchForm.addEventListener("submit", async event => {
+  mapSearchForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const city = mapCity.value.trim();
 
     if (!city) return;
 
-    setStatus(mapMessage, "Searching for the location…");
+    setStatus(mapMessage, 'Searching for the location…');
 
     try {
       const place = await geocodeCity(city);
 
-      const coordinates = [
-        place.latitude,
-        place.longitude
-      ];
+      const coordinates = [place.latitude, place.longitude];
 
-      const label = [
-        place.name,
-        place.admin1,
-        place.country
-      ]
+      const label = [place.name, place.admin1, place.country]
         .filter(Boolean)
-        .join(", ");
+        .join(', ');
 
       worldMap.flyTo(coordinates, 11, {
-        duration: 1.2
+        duration: 1.2,
       });
 
-      cityMarker
-        .setLatLng(coordinates)
-        .bindPopup(label)
-        .openPopup();
+      cityMarker.setLatLng(coordinates).bindPopup(label).openPopup();
 
       setStatus(mapMessage, `Showing ${label}.`);
     } catch (error) {
-      setStatus(
-        mapMessage,
-        error.message || "Couldn't find that place.",
-        true
-      );
+      setStatus(mapMessage, error.message || "Couldn't find that place.", true);
     }
   });
 
@@ -334,7 +280,7 @@ function initialiseWorldMap() {
 
 // LOAD LEAFLET ONLY WHEN THE WORLD MAP EXISTS
 function loadLeaflet() {
-  const mapElement = document.getElementById("worldMap");
+  const mapElement = document.getElementById('worldMap');
 
   if (!mapElement) return;
 
@@ -343,21 +289,20 @@ function loadLeaflet() {
     return;
   }
 
-  const leafletScript = document.createElement("script");
+  const leafletScript = document.createElement('script');
 
-  leafletScript.src =
-    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  leafletScript.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
 
   leafletScript.integrity =
-    "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+    'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
 
-  leafletScript.crossOrigin = "";
+  leafletScript.crossOrigin = '';
 
   leafletScript.onload = initialiseWorldMap;
 
   leafletScript.onerror = () => {
     setStatus(
-      document.getElementById("mapMessage"),
+      document.getElementById('mapMessage'),
       "Couldn't load the map library. Check your internet connection and refresh.",
       true
     );
@@ -365,7 +310,6 @@ function loadLeaflet() {
 
   document.head.append(leafletScript);
 }
-
 
 initialiseWeather();
 loadLeaflet();
