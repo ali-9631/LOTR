@@ -1,31 +1,27 @@
-
 const MAX_ATTEMPTS = 4;
-const ATTEMPTS_KEY = "lotrIncorrectAttempts";
+const ATTEMPTS_KEY = 'lotrIncorrectAttempts';
 
 // Check credentials and manage login attempts.
 export function onLogin(username, password) {
-  const attempts = Number(
-    sessionStorage.getItem(ATTEMPTS_KEY) || "0"
-  );
+  const attempts = Number(sessionStorage.getItem(ATTEMPTS_KEY) || '0');
 
   if (attempts >= MAX_ATTEMPTS) {
     return {
       success: false,
-      message: "Login blocked: Too many incorrect attempts."
+      message: 'Login blocked: Too many incorrect attempts.',
     };
   }
 
-  const validCredentials =
-    username === "friend" && password === "Mellon";
+  const validCredentials = username === 'friend' && password === 'Mellon';
 
   if (validCredentials) {
-    sessionStorage.setItem("lotrLoggedIn", "true");
-    sessionStorage.setItem("lotrUsername", username);
+    sessionStorage.setItem('lotrLoggedIn', 'true');
+    sessionStorage.setItem('lotrUsername', username);
     sessionStorage.removeItem(ATTEMPTS_KEY);
 
     return {
       success: true,
-      message: "Logged in successfully!"
+      message: 'Logged in successfully!',
     };
   }
 
@@ -35,7 +31,7 @@ export function onLogin(username, password) {
   if (nextAttempts >= MAX_ATTEMPTS) {
     return {
       success: false,
-      message: "Login blocked: Too many incorrect attempts."
+      message: 'Login blocked: Too many incorrect attempts.',
     };
   }
 
@@ -43,6 +39,6 @@ export function onLogin(username, password) {
     success: false,
     message: `Incorrect credentials. ${
       MAX_ATTEMPTS - nextAttempts
-    } attempt(s) remaining.`
+    } attempt(s) remaining.`,
   };
 }
