@@ -1,50 +1,55 @@
 /* 1. Main page */
 body {
-  background: #0D0B08;
-  color: #D4C19C;
+  background: #0d0b08;
+  color: #d4c19c;
   padding: 25px;
   font-family: Arial, Helvetica, sans-serif;
   text-align: center;
 }
 
 /* 2. Headings */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: Georgia, "Times New Roman", serif;
 }
 
 h1 {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 h2 {
-  color: #B89B5E;
+  color: #b89b5e;
 }
 
 h4 {
-  color: #A98F55;
+  color: #a98f55;
 }
 
 /* 3. Links */
 a {
   font-family: Arial, Helvetica, sans-serif;
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 a:visited {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 a:hover {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 #lotrInk,
 #lotrInk:visited {
-  color: #B7A36A;
+  color: #b7a36a;
 }
 
 #lotrInk:hover {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 /* 4. Navigation */
@@ -55,22 +60,22 @@ nav a {
 nav button#logoutButton {
   background: none;
   border: none;
-  color: #8FAF8F;
+  color: #8faf8f;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1em;
   padding: 0;
   margin: 0 10px;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: #8FAF8F;
+  text-decoration-color: #8faf8f;
 }
 
 nav button#logoutButton:hover {
   background: none;
-  color: #C9A227;
+  color: #c9a227;
   border: none;
   text-decoration: underline;
-  text-decoration-color: #C9A227;
+  text-decoration-color: #c9a227;
 }
 
 /* 5. Horizontal dividers */
@@ -80,7 +85,7 @@ hr {
   margin: 25px auto;
   box-sizing: border-box;
   border: none;
-  border-top: 1px solid #A98F55;
+  border-top: 1px solid #a98f55;
 }
 
 /* 6. Form fields */
@@ -96,53 +101,53 @@ input[list],
 select,
 textarea {
   background-color: #000000;
-  color: #C9A227;
-  border: 1px solid #A98F55;
+  color: #c9a227;
+  border: 1px solid #a98f55;
   border-radius: 2px;
 }
 
 #username,
 #password {
   background-color: #000000;
-  color: #C9A227;
-  border: 1px solid #A98F55;
+  color: #c9a227;
+  border: 1px solid #a98f55;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 1px solid #C9A227;
+  outline: 1px solid #c9a227;
   outline-offset: 1px;
 }
 
 option {
   background-color: #000000;
-  color: #C9A227;
+  color: #c9a227;
 }
 
 option:checked {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 datalist {
   background-color: #000000;
-  color: #C9A227;
+  color: #c9a227;
 }
 
 /* 7. Quiz controls */
 input[type="radio"],
 input[type="checkbox"],
 input[type="range"] {
-  accent-color: #C9A227;
+  accent-color: #c9a227;
 }
 
 /* 8. Buttons */
 button,
 input[type="submit"],
 input[type="login"] {
-  background-color: #C9A227;
+  background-color: #c9a227;
   color: #000000;
-  border: 1px solid #A98F55;
+  border: 1px solid #a98f55;
   border-radius: 2px;
   cursor: pointer;
   font-family: Arial, Helvetica, sans-serif;
@@ -153,9 +158,9 @@ input[type="login"] {
 button:hover,
 input[type="submit"]:hover,
 input[type="login"]:hover {
-  background-color: #0D0B08;
-  color: #D4C19C;
-  border-color: #C9A227;
+  background-color: #0d0b08;
+  color: #d4c19c;
+  border-color: #c9a227;
 }
 
 /* 9. Tables */
@@ -179,21 +184,11 @@ td:first-child {
 
 /* 11. Login feedback */
 #loginMessage.success {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 #loginMessage.error {
-  color: #B7A36A;
-}
-
-/* 12. Side-by-side Apps Layout */
-#appsContainer {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
-  max-width: 900px;
-  margin: 25px auto 0;
-  align-items: start;
+  color: #b7a36a;
 }
 
 /* 13. Leap Year App */
@@ -205,7 +200,7 @@ td:first-child {
 }
 
 #leapYearApp h2 {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 #leapYearApp #yearInput {
@@ -216,8 +211,8 @@ td:first-child {
   padding: 5px 8px;
   margin-top: 8px;
   background-color: #000000;
-  color: #C9A227;
-  border: 1px solid #A98F55;
+  color: #c9a227;
+  border: 1px solid #a98f55;
   border-radius: 2px;
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
@@ -225,12 +220,12 @@ td:first-child {
 }
 
 #leapYearApp #yearInput::placeholder {
-  color: #A98F55;
+  color: #a98f55;
   opacity: 1;
 }
 
 #leapYearApp #yearInput:focus {
-  outline: 1px solid #C9A227;
+  outline: 1px solid #c9a227;
   outline-offset: 1px;
 }
 
@@ -243,11 +238,11 @@ td:first-child {
 }
 
 #leapYearApp #yearMessage.success {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 #leapYearApp #yearMessage.error {
-  color: #B7A36A;
+  color: #b7a36a;
 }
 
 /* 14. Currency Converter App */
@@ -259,7 +254,7 @@ td:first-child {
 }
 
 #currencyConverter h2 {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 #currencyConverter select,
@@ -271,8 +266,8 @@ td:first-child {
   padding: 5px 8px;
   margin-top: 8px;
   background-color: #000000;
-  color: #C9A227;
-  border: 1px solid #A98F55;
+  color: #c9a227;
+  border: 1px solid #a98f55;
   border-radius: 2px;
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
@@ -281,11 +276,11 @@ td:first-child {
 
 #currencyConverter select option {
   background-color: #000000;
-  color: #C9A227;
+  color: #c9a227;
 }
 
 #currencyConverter #currencyAmount::placeholder {
-  color: #A98F55;
+  color: #a98f55;
   opacity: 1;
 }
 
@@ -304,23 +299,15 @@ td:first-child {
 }
 
 #currencyConverter #currencyMessage.success {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 #currencyConverter #currencyMessage.error {
-  color: #B7A36A;
+  color: #b7a36a;
 }
 
 #appsContainer hr {
   margin-bottom: 20px;
-}
-
-/* 15. Responsive Layout */
-@media (max-width: 650px) {
-  #appsContainer {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
 }
 
 /* 16. Precious Quiz — Question Spacing */
@@ -332,7 +319,6 @@ td:first-child {
   width: 900px;
   max-width: 90%;
 }
-
 
 /*   17. WEATHER + MAP EXPLORER */
 
@@ -371,7 +357,7 @@ td:first-child {
 .status-message {
   min-height: 1.4em;
   margin: 12px auto;
-  font-size: .9em;
+  font-size: 0.9em;
 }
 
 .status-message.error {
@@ -379,7 +365,7 @@ td:first-child {
 }
 
 .status-message.success {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 /* Weather card */
@@ -404,14 +390,14 @@ td:first-child {
 
 .weather-place {
   margin: 0 0 5px;
-  color: #C9A227;
+  color: #c9a227;
   font-size: 1.2em;
   font-weight: bold;
 }
 
 .weather-description {
   margin: 0;
-  color: #D4C19C;
+  color: #d4c19c;
 }
 
 .weather-icon {
@@ -421,7 +407,7 @@ td:first-child {
 
 .weather-temperature {
   margin: 0;
-  color: #C9A227;
+  color: #c9a227;
   font-size: 2.4em;
   white-space: nowrap;
 }
@@ -442,11 +428,11 @@ td:first-child {
 }
 
 .weather-details strong {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 .weather-card h3 {
-  color: #B89B5E;
+  color: #b89b5e;
   margin-bottom: 12px;
 }
 
@@ -470,12 +456,12 @@ td:first-child {
 }
 
 .hour-item strong {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 .data-credit {
   color: #9d8c6b;
-  font-size: .75em;
+  font-size: 0.75em;
   margin-top: 15px;
 }
 
@@ -497,11 +483,11 @@ td:first-child {
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   background: #1b1710;
-  color: #D4C19C;
+  color: #d4c19c;
 }
 
 .leaflet-popup-content a {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 /* Accessibility */
@@ -545,22 +531,6 @@ td:first-child {
   }
 }
 
-/* Responsive YouTube video */
-.youtube-container {
-  width: 100%;
-  max-width: 560px;
-  aspect-ratio: 16 / 9;
-  margin: 20px auto;
-}
-
-.youtube-container iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-
 /* 19. FINANCE TRACKER */
 /* Income */
 .income-amount {
@@ -599,37 +569,158 @@ td {
   padding-right: 20px;
 }
 
-/*Reading List*/
-#readingListApp,
-#financeApp,
-#weatherApp,
-#worldMapApp {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
 .book-status-read {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 .book-status-unread {
-  color: #D6B86A;
+  color: #d6b86a;
 }
 
 .book-title {
-  color: #D4AF37;
+  color: #d4af37;
 }
 
 #totalBooks {
-  color: #D4AF37;
+  color: #d4af37;
 }
 
 #readBooks {
-  color: #8FAF8F;
+  color: #8faf8f;
 }
 
 #unreadBooks {
-  color: #D6B86A;
+  color: #d6b86a;
+}
+
+/* Main applications */
+#appsContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 25px auto 0;
+  align-items: start;
+}
+
+#appsContainer > section {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Reading List and Finance side by side */
+#readingListApp,
+#financeApp {
+  grid-column: span 1;
+}
+
+/* Leap Year and Currency remain side by side */
+#leapYearApp,
+#currencyConverter {
+  grid-column: span 1;
+}
+
+/* EXTRA FEATURES */
+
+#extraFeatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 15px;
+  align-items: stretch;
+}
+
+/* Individual sections */
+#extraFeatures > section {
+  background-color: #1c1c1c;
+  border: 1px solid #8b6914;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* WEATHER */
+
+#weatherApp {
+  min-height: 130px;
+}
+
+#weatherCard {
+  margin-top: 6px;
+  padding: 6px;
+}
+
+/* WORLD MAP */
+
+#worldMapApp {
+  min-height: 220px;
+}
+
+#worldMap {
+  width: 100%;
+  height: 220px;
+  margin-top: 15px;
+  border-radius: 8px;
+  z-index: 0;
+}
+
+/* YOUTUBE */
+
+#extraFeatures > section:has(.youtube-container) {
+  max-width: 350px;
+  justify-self: center;
+  width: 100%;
+}
+
+.youtube-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 16 / 9;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.youtube-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* GOLLUM */
+
+/* Preserve original image dimensions and styling */
+#extraFeatures > section:has(img) {
+  justify-self: center;
+  align-self: center;
+}
+
+#extraFeatures img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+  #extraFeatures {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 10px;
+  }
+
+  #extraFeatures > section {
+    padding: 15px;
+  }
+
+  #extraFeatures > section:has(.youtube-container) {
+    max-width: 400px;
+  }
 }
