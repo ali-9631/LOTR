@@ -16,7 +16,7 @@ function checkLeapYear() {
 
   // Accept only whole numbers.
   if (!/^\d+$/.test(input)) {
-    yearMessage.textContent = "Invalid year! Enter a number from 1 to 9999.";
+    yearMessage.textContent = "Invalid year! Enter a number from 1 to 9999";
     yearMessage.className = "error";
     return;
   }
@@ -25,17 +25,17 @@ function checkLeapYear() {
 
   // Validate the year range.
   if (year < 1 || year > 9999) {
-    yearMessage.textContent = "Invalid year! Enter a number from 1 to 9999.";
+    yearMessage.textContent = "Invalid year! Enter a number from 1 to 9999";
     yearMessage.className = "error";
     return;
   }
 
   // Check the leap year rules.
   if (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)) {
-    yearMessage.textContent = `Yes, ${year} is a leap year.`;
+    yearMessage.textContent = `Yes, ${year} is a leap year`;
     yearMessage.className = "success";
   } else {
-    yearMessage.textContent = `No, ${year} is not a leap year.`;
+    yearMessage.textContent = `No, ${year} is not a leap year`;
     yearMessage.className = "error";
   }
 }
@@ -70,7 +70,7 @@ function convertCurrency() {
 
   // Check for an empty input.
   if (amountInput === "") {
-    currencyMessage.textContent = "Please enter an amount.";
+    currencyMessage.textContent = "Please enter an amount";
     currencyMessage.className = "error";
     return;
   }
@@ -79,7 +79,7 @@ function convertCurrency() {
 
   // Validate the amount.
   if (!Number.isFinite(amount) || amount <= 0) {
-    currencyMessage.textContent = "Please enter a valid positive number.";
+    currencyMessage.textContent = "Please enter a valid positive number";
     currencyMessage.className = "error";
     return;
   }
