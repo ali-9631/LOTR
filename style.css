@@ -724,3 +724,10 @@ td {
     max-width: 400px;
   }
 }
+
+#username::placeholder,
+#password::placeholder {
+  text-align: center;
+  color: #a98f55;
+  opacity: 1;
+}
