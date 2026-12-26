@@ -1,5 +1,4 @@
-
-import { transactions } from './data.js';
+import { transactions } from "./data.js";
 
 // Add a new transaction
 function addTransaction(transaction) {
@@ -9,14 +8,14 @@ function addTransaction(transaction) {
 // Calculate total income
 function getTotalIncome() {
   return transactions
-    .filter((transaction) => transaction.type === 'income')
+    .filter((transaction) => transaction.type === "income")
     .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
 // Calculate total expenses
 function getTotalExpenses() {
   return transactions
-    .filter((transaction) => transaction.type === 'expense')
+    .filter((transaction) => transaction.type === "expense")
     .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
@@ -27,8 +26,8 @@ function getBalance() {
 
 // Get transactions belonging to a category
 function getTransactionsByCategory(category) {
-  return transactions.filter(
-    (transaction) => transaction.category === category
+  return transactions.filter((transaction) =>
+    transaction.category.toLowerCase().includes(category.trim().toLowerCase()),
   );
 }
 
@@ -38,7 +37,7 @@ function getLargestExpense() {
 
   for (const transaction of transactions) {
     if (
-      transaction.type === 'expense' &&
+      transaction.type === "expense" &&
       (largestExpense === null || transaction.amount > largestExpense.amount)
     ) {
       largestExpense = transaction;
@@ -53,7 +52,7 @@ function getNumberOfExpenses() {
   let count = 0;
 
   for (const transaction of transactions) {
-    if (transaction.type === 'expense') {
+    if (transaction.type === "expense") {
       count++;
     }
   }
@@ -63,15 +62,13 @@ function getNumberOfExpenses() {
 
 // Get transactions above a specified amount
 function getTransactionsAbove(amount) {
-  return transactions.filter(
-    (transaction) => transaction.amount > amount
-  );
+  return transactions.filter((transaction) => transaction.amount > amount);
 }
 
 // Calculate average expense
 function getExpenseAverage() {
   const expenses = transactions.filter(
-    (transaction) => transaction.type === 'expense'
+    (transaction) => transaction.type === "expense",
   );
 
   if (expenses.length === 0) {
@@ -80,7 +77,7 @@ function getExpenseAverage() {
 
   const total = expenses.reduce(
     (sum, transaction) => sum + transaction.amount,
-    0
+    0,
   );
 
   return total / expenses.length;
@@ -117,22 +114,20 @@ function getAverageExpensePerCategory() {
   const categoryCounts = {};
 
   for (const transaction of transactions) {
-    if (transaction.type === 'expense') {
+    if (transaction.type === "expense") {
       const category = transaction.category;
 
       categoryTotals[category] =
         (categoryTotals[category] || 0) + transaction.amount;
 
-      categoryCounts[category] =
-        (categoryCounts[category] || 0) + 1;
+      categoryCounts[category] = (categoryCounts[category] || 0) + 1;
     }
   }
 
   const averages = {};
 
   for (const category in categoryTotals) {
-    averages[category] =
-      categoryTotals[category] / categoryCounts[category];
+    averages[category] = categoryTotals[category] / categoryCounts[category];
   }
 
   return averages;
@@ -140,9 +135,7 @@ function getAverageExpensePerCategory() {
 
 // Remove a transaction by ID
 function removeTransactionById(id) {
-  const index = transactions.findIndex(
-    (transaction) => transaction.id === id
-  );
+  const index = transactions.findIndex((transaction) => transaction.id === id);
 
   if (index === -1) {
     return false;
@@ -161,7 +154,7 @@ function findConsecutiveExpensiveMonths(threshold) {
 
   for (const month of months) {
     const monthlyExpenses = monthlyTransactions[month]
-      .filter((transaction) => transaction.type === 'expense')
+      .filter((transaction) => transaction.type === "expense")
       .reduce((total, transaction) => total + transaction.amount, 0);
 
     if (monthlyExpenses > threshold) {
@@ -177,7 +170,8 @@ function findConsecutiveExpensiveMonths(threshold) {
 
     const monthDifference =
       (nextMonth.getFullYear() - currentMonth.getFullYear()) * 12 +
-      nextMonth.getMonth() - currentMonth.getMonth();
+      nextMonth.getMonth() -
+      currentMonth.getMonth();
 
     if (monthDifference === 1) {
       consecutiveMonths.push(expensiveMonths[i], expensiveMonths[i + 1]);
@@ -203,5 +197,5 @@ export {
   getTransactionsByMonth,
   getAverageExpensePerCategory,
   removeTransactionById,
-  findConsecutiveExpensiveMonths
+  findConsecutiveExpensiveMonths,
 };
