@@ -88,11 +88,11 @@ function convertCurrency() {
   if (direction === "eur-usd") {
     const convertedAmount = amount * EUR_USD_RATE;
 
-    currencyMessage.textContent = `${amount.toFixed(2)} EUR = ${convertedAmount.toFixed(2)} USD.`;
+    currencyMessage.textContent = `${amount.toFixed(2)} EUR = ${convertedAmount.toFixed(2)} USD`;
   } else {
     const convertedAmount = amount / EUR_USD_RATE;
 
-    currencyMessage.textContent = `${amount.toFixed(2)} USD = ${convertedAmount.toFixed(2)} EUR.`;
+    currencyMessage.textContent = `${amount.toFixed(2)} USD = ${convertedAmount.toFixed(2)} EUR`;
   }
 
   currencyMessage.className = "success";
