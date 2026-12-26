@@ -31,7 +31,7 @@ if (quizForm) {
 
     const quizMessage = document.getElementById("quizMessage");
 
-    quizMessage.textContent = `Bless us and splash us, my precioussss! Your answers have been cast straight into the fiery chasm of Mount Doom 🌋 (because this is a static website and we don't have databaseses yet) Thanks for playing along anyway! ✨🧙‍♂️`;
+    quizMessage.textContent = `Bless us and splash us, my precioussss! Your answers have been cast straight into the fiery chasm of Mount Doom 🌋 because this is a static website and we don't have databaseses yet. Thanks for playing along anyway! ✨🧙‍♂️`;
 
     quizMessage.classList.add("success");
   });
