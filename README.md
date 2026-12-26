@@ -1,6 +1,6 @@
 # 🧙‍♂️ LOTR – Experimental Learning Project
 
-Project period: 29 August – 25 December 2026
+Project period: 29 August – 26 December 2026
 
 #### About the project
 
