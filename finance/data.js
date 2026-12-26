@@ -347,9 +347,9 @@ const transactions = [
   {
     id: 41,
     type: 'income',
-    category: 'gift',
+    category: 'book-income',
     amount: 500,
-    description: 'Birthday gifts received by Bilbo',
+    description: 'Income from Bilbo memoirs',
     date: '3001-09-22',
   },
 ];
