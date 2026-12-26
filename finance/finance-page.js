@@ -143,9 +143,9 @@ document
     const description = document.querySelector('#transactionDescription').value.trim();
     const date = document.querySelector('#transactionDate').value;
 
-    if (!category || !description || !Number.isFinite(amount) || amount <= 0 || !date) {
+    if (typeof category !== "string" || typeof description !== "string" || !category.trim() || !description.trim() || !Number.isFinite(amount) || amount <= 0 || !date) {
       document.querySelector('#addTransactionMessage').textContent =
-        'Please enter valid transaction details.';
+        'Please enter valid transaction details';
       return;
     }
 
@@ -183,8 +183,8 @@ document
 
     document.querySelector('#removeTransactionMessage').textContent =
       removed
-        ? `Transaction ${id} removed successfully.`
-        : `Transaction ${id} was not found.`;
+        ? `Transaction ${id} removed successfully`
+        : `Transaction ${id} was not found`;
 
     event.target.reset();
 
@@ -219,7 +219,7 @@ document
       !Number.isFinite(amount) ||
       amount < 0
     ) {
-      displayResults('#amountResults', ['Enter a valid amount.']);
+      displayResults('#amountResults', ['Enter a valid amount']);
       return;
     }
 
@@ -241,7 +241,7 @@ document
     const endDate = document.querySelector('#endDate').value;
 
     if (!startDate || !endDate || startDate > endDate) {
-      displayResults('#dateRangeResults', ['Please select a valid date range.']);
+      displayResults('#dateRangeResults', ['Please select a valid date range']);
       return;
     }
 
@@ -309,7 +309,7 @@ document
       !Number.isFinite(threshold) ||
       threshold < 0
     ) {
-      displayResults('#expensiveMonthsResults', ['Enter a valid threshold.']);
+      displayResults('#expensiveMonthsResults', ['Enter a valid threshold']);
       return;
     }
 
@@ -319,7 +319,7 @@ document
       '#expensiveMonthsResults',
       months.length
         ? months
-        : ['No consecutive expensive months found.']
+        : ['No consecutive expensive months found']
     );
   });
 
