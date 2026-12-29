@@ -1,6 +1,6 @@
 # 🧙‍♂️ LOTR
 
-Project period: 29 August – 26 December 2026
+Project period: 29 August – 29 December 2026
 
 #### About
 
