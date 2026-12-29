@@ -1,0 +1,733 @@
+/* 1. Main page */
+body {
+  background: #0d0b08;
+  color: #d4c19c;
+  padding: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+/* 2. Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  color: #c9a227;
+}
+
+h2 {
+  color: #b89b5e;
+}
+
+h4 {
+  color: #a98f55;
+}
+
+/* 3. Links */
+a {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #8faf8f;
+}
+
+a:visited {
+  color: #8faf8f;
+}
+
+a:hover {
+  color: #c9a227;
+}
+
+#lotrInk,
+#lotrInk:visited {
+  color: #b7a36a;
+}
+
+#lotrInk:hover {
+  color: #c9a227;
+}
+
+/* 4. Navigation */
+nav a {
+  margin: 0 10px;
+}
+
+nav button#logoutButton {
+  background: none;
+  border: none;
+  color: #8faf8f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1em;
+  padding: 0;
+  margin: 0 10px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #8faf8f;
+}
+
+nav button#logoutButton:hover {
+  background: none;
+  color: #c9a227;
+  border: none;
+  text-decoration: underline;
+  text-decoration-color: #c9a227;
+}
+
+/* 5. Horizontal dividers */
+hr {
+  width: 320px;
+  max-width: 90%;
+  margin: 25px auto;
+  box-sizing: border-box;
+  border: none;
+  border-top: 1px solid #a98f55;
+}
+
+/* 6. Form fields */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+input[type="url"],
+input[list],
+select,
+textarea {
+  background-color: #000000;
+  color: #c9a227;
+  border: 1px solid #a98f55;
+  border-radius: 2px;
+}
+
+#username,
+#password {
+  background-color: #000000;
+  color: #c9a227;
+  border: 1px solid #a98f55;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 1px solid #c9a227;
+  outline-offset: 1px;
+}
+
+option {
+  background-color: #000000;
+  color: #c9a227;
+}
+
+option:checked {
+  color: #c9a227;
+}
+
+datalist {
+  background-color: #000000;
+  color: #c9a227;
+}
+
+/* 7. Quiz controls */
+input[type="radio"],
+input[type="checkbox"],
+input[type="range"] {
+  accent-color: #c9a227;
+}
+
+/* 8. Buttons */
+button,
+input[type="submit"],
+input[type="login"] {
+  background-color: #c9a227;
+  color: #000000;
+  border: 1px solid #a98f55;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85em;
+  padding: 2px 6px;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="login"]:hover {
+  background-color: #0d0b08;
+  color: #d4c19c;
+  border-color: #c9a227;
+}
+
+/* 9. Tables */
+table {
+  margin: auto;
+  text-align: center;
+}
+
+td:first-child {
+  padding-right: 20px;
+}
+
+/* 10. Utility classes */
+.font {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.caption {
+  font-size: 0.7em;
+}
+
+/* 11. Login feedback */
+#loginMessage.success {
+  color: #8faf8f;
+}
+
+#loginMessage.error {
+  color: #b7a36a;
+}
+
+/* 13. Leap Year App */
+#leapYearApp {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+#leapYearApp h2 {
+  color: #c9a227;
+}
+
+#leapYearApp #yearInput {
+  box-sizing: border-box;
+  width: 200px;
+  max-width: 100%;
+  height: 30px;
+  padding: 5px 8px;
+  margin-top: 8px;
+  background-color: #000000;
+  color: #c9a227;
+  border: 1px solid #a98f55;
+  border-radius: 2px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em;
+}
+
+#leapYearApp #yearInput::placeholder {
+  color: #a98f55;
+  opacity: 1;
+}
+
+#leapYearApp #yearInput:focus {
+  outline: 1px solid #c9a227;
+  outline-offset: 1px;
+}
+
+#leapYearApp #yearMessage {
+  min-height: 1.4em;
+  margin: 12px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+#leapYearApp #yearMessage.success {
+  color: #8faf8f;
+}
+
+#leapYearApp #yearMessage.error {
+  color: #b7a36a;
+}
+
+/* 14. Currency Converter App */
+#currencyConverter {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+#currencyConverter h2 {
+  color: #c9a227;
+}
+
+#currencyConverter select,
+#currencyConverter #currencyAmount {
+  box-sizing: border-box;
+  width: 200px;
+  max-width: 100%;
+  height: 30px;
+  padding: 5px 8px;
+  margin-top: 8px;
+  background-color: #000000;
+  color: #c9a227;
+  border: 1px solid #a98f55;
+  border-radius: 2px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em;
+}
+
+#currencyConverter select option {
+  background-color: #000000;
+  color: #c9a227;
+}
+
+#currencyConverter #currencyAmount::placeholder {
+  color: #a98f55;
+  opacity: 1;
+}
+
+#currencyConverter #convertButton {
+  margin-top: 15px;
+  padding: 5px 12px;
+}
+
+#currencyConverter #currencyMessage {
+  min-height: 1.4em;
+  margin: 12px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+#currencyConverter #currencyMessage.success {
+  color: #8faf8f;
+}
+
+#currencyConverter #currencyMessage.error {
+  color: #b7a36a;
+}
+
+#appsContainer hr {
+  margin-bottom: 20px;
+}
+
+/* 16. Precious Quiz — Question Spacing */
+#quizForm > section {
+  margin-bottom: 15px;
+}
+
+#quizForm hr {
+  width: 900px;
+  max-width: 90%;
+}
+
+/*   17. WEATHER + MAP EXPLORER */
+
+.feature-section {
+  max-width: 1050px;
+  margin: 35px auto;
+}
+
+.feature-section > p {
+  line-height: 1.6;
+}
+
+.search-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px auto;
+}
+
+.search-row input {
+  box-sizing: border-box;
+  width: min(330px, 100%);
+  min-height: 36px;
+  padding: 7px 10px;
+  text-align: left;
+  font: inherit;
+}
+
+.search-row button {
+  min-height: 36px;
+  padding: 6px 12px;
+}
+
+.status-message {
+  min-height: 1.4em;
+  margin: 12px auto;
+  font-size: 0.9em;
+}
+
+.status-message.error {
+  color: #d28d78;
+}
+
+.status-message.success {
+  color: #8faf8f;
+}
+
+/* Weather card */
+.weather-card {
+  box-sizing: border-box;
+  max-width: 680px;
+  margin: 22px auto;
+  padding: 22px;
+  border: 1px solid #806b43;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #1b1710, #100e0a);
+  box-shadow: 0 8px 24px #00000055;
+}
+
+.weather-main {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+}
+
+.weather-place {
+  margin: 0 0 5px;
+  color: #c9a227;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.weather-description {
+  margin: 0;
+  color: #d4c19c;
+}
+
+.weather-icon {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+.weather-temperature {
+  margin: 0;
+  color: #c9a227;
+  font-size: 2.4em;
+  white-space: nowrap;
+}
+
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 0;
+  border-top: 1px solid #55472e;
+  border-bottom: 1px solid #55472e;
+}
+
+.weather-details p {
+  margin: 0;
+}
+
+.weather-details strong {
+  color: #c9a227;
+}
+
+.weather-card h3 {
+  color: #b89b5e;
+  margin-bottom: 12px;
+}
+
+.hourly-forecast {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hour-item {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 10px 4px;
+  border: 1px solid #55472e;
+  border-radius: 5px;
+}
+
+.hour-item span:nth-child(2) {
+  font-size: 1.35em;
+}
+
+.hour-item strong {
+  color: #c9a227;
+}
+
+.data-credit {
+  color: #9d8c6b;
+  font-size: 0.75em;
+  margin-top: 15px;
+}
+
+/* Real-world map */
+#worldMap {
+  width: 100%;
+  height: 440px;
+  margin: 20px auto 0;
+  border: 1px solid #806b43;
+  border-radius: 8px;
+  z-index: 1;
+  background: #17140e;
+}
+
+.leaflet-container {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #1b1710;
+  color: #d4c19c;
+}
+
+.leaflet-popup-content a {
+  color: #c9a227;
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 18. Responsive explorer layout */
+@media (max-width: 700px) {
+  .weather-main {
+    grid-template-columns: 1fr auto;
+  }
+
+  .weather-temperature {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .weather-details {
+    justify-content: center;
+  }
+
+  .hourly-forecast {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #worldMap {
+    height: 340px;
+  }
+
+  nav {
+    line-height: 2.2;
+  }
+}
+
+/* 19. FINANCE TRACKER */
+/* Income */
+.income-amount {
+  color: #22c55e;
+}
+
+/* Expenses */
+.expense-amount {
+  color: #ef4444;
+}
+
+/* Positive or zero balance */
+.balance-amount.positive,
+.balance-amount.zero {
+  color: #06b6d4;
+}
+
+/* Negative balance */
+.balance-amount.negative {
+  color: #ef4444;
+}
+
+/*all transactions*/
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table {
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.book-status-read {
+  color: #8faf8f;
+}
+
+.book-status-unread {
+  color: #d6b86a;
+}
+
+.book-title {
+  color: #d4af37;
+}
+
+#totalBooks {
+  color: #d4af37;
+}
+
+#readBooks {
+  color: #8faf8f;
+}
+
+#unreadBooks {
+  color: #d6b86a;
+}
+
+/* Main applications */
+#appsContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 25px auto 0;
+  align-items: start;
+}
+
+#appsContainer > section {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Reading List and Finance side by side */
+#readingListApp,
+#financeApp {
+  grid-column: span 1;
+}
+
+/* Leap Year and Currency remain side by side */
+#leapYearApp,
+#currencyConverter {
+  grid-column: span 1;
+}
+
+/* EXTRA FEATURES */
+
+#extraFeatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 15px;
+  align-items: stretch;
+}
+
+/* Individual sections */
+#extraFeatures > section {
+  background-color: #1c1c1c;
+  border: 1px solid #8b6914;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* WEATHER */
+
+#weatherApp {
+  min-height: 130px;
+}
+
+#weatherCard {
+  margin-top: 6px;
+  padding: 6px;
+}
+
+/* WORLD MAP */
+
+#worldMapApp {
+  min-height: 220px;
+}
+
+#worldMap {
+  width: 100%;
+  height: 220px;
+  margin-top: 15px;
+  border-radius: 8px;
+  z-index: 0;
+}
+
+/* YOUTUBE */
+
+#extraFeatures > section:has(.youtube-container) {
+  max-width: 350px;
+  justify-self: center;
+  width: 100%;
+}
+
+.youtube-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 16 / 9;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.youtube-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* GOLLUM */
+
+/* Preserve original image dimensions and styling */
+#extraFeatures > section:has(img) {
+  justify-self: center;
+  align-self: center;
+}
+
+#extraFeatures img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+  #extraFeatures {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 10px;
+  }
+
+  #extraFeatures > section {
+    padding: 15px;
+  }
+
+  #extraFeatures > section:has(.youtube-container) {
+    max-width: 400px;
+  }
+}
+
+#username::placeholder,
+#password::placeholder {
+  text-align: center;
+  color: #a98f55;
+  opacity: 1;
+}

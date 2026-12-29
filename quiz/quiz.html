@@ -1,0 +1,159 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz</title>
+    <link href="../style.css" rel="stylesheet" />
+    <script type="module" src="../features/site.js"></script>
+  </head>
+
+  <body>
+    <nav>
+      <button id="logoutButton" type="button">Namárië</button>
+    </nav>
+
+    <main>
+      <h1>Mae govannen, mellon!</h1>
+      <hr />
+
+      <form id="quizForm">
+        <section>
+          <label for="q1"
+            >1. Whom did Bilbo accuse of stealing his silverware?</label
+          ><br />
+          <input type="text" name="1" id="q1" />
+        </section>
+
+        <section>
+          <label for="q2"> 2. How many Arkenstones are in Middle-earth? </label
+          ><br />
+          <input type="number" name="2" id="q2" />
+        </section>
+
+        <section>
+          <label for="q3"
+            >3. Your reaction when someone suggests flying the Eagles to Mount
+            Doom:</label
+          ><br />
+          <span>Smeagol</span>
+          <input type="range" name="3" id="q3" value="3" min="1" max="5" />
+          <span>Gollum</span>
+        </section>
+
+        <section>
+          <span>4. Who's in the group photo?</span><br />
+
+          <input type="checkbox" name="4" id="faramir" value="faramir" />
+          <label for="faramir">Maura Labingi</label>
+
+          <input type="checkbox" name="4" id="legolas" value="legolas" />
+          <label for="legolas">Banazîr Galpsi</label>
+
+          <input type="checkbox" name="4" id="aragorn" value="aragorn" />
+          <label for="aragorn">Kalimac Brandagamba</label>
+
+          <div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/thumb/4/40/Fellowship.JPG/500px-Fellowship.JPG"
+              alt="The Fellowship of the Ring"
+              width="300"
+            />
+            <p class="caption">
+              The Fellowship of the Ring, December 18, 3018 of the Third Age
+              during the Council of Elrond in Rivendell.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <label>5. Does one simply walk into Mordor?</label><br />
+
+          <input type="radio" name="5" id="yes" value="yes" />
+          <label for="yes">Yes</label>
+
+          <input type="radio" name="5" id="no" value="no" />
+          <label for="no">No</label>
+        </section>
+
+        <section>
+          <label for="q6">6. What was Gandalf's original name?</label><br />
+          <select name="6" id="q6">
+            <option value="">-</option>
+            <option value="theoden">Olórin</option>
+            <option value="saruman">Curunír</option>
+            <option value="boromir">Aiwendil</option>
+          </select>
+        </section>
+
+        <section>
+          <label for="q7">7. Who is the reason Gandalf has trust issues?</label
+          ><br />
+          <input list="q7options" id="q7" name="7" />
+
+          <datalist id="q7options">
+            <option value="Pippin"></option>
+          </datalist>
+        </section>
+
+        <section>
+          <label for="extra"
+            >8. Why was Lady Galadriel granting Gimli three strands of her hair
+            such an extraordinary gesture?</label
+          ><br />
+          <textarea id="extra" name="extra" rows="3" cols="40"></textarea>
+        </section>
+
+        <section>
+          <p><strong>Bonus riddles</strong></p>
+        </section>
+
+        <section>
+          <label for="q9"
+            >9. What is grey as a mouse, big as a house, nose like a snake, and
+            makes the earth shake?</label
+          ><br />
+          <input type="text" name="9" id="q9" />
+        </section>
+
+        <section>
+          <label for="q10"
+            >10. What has roots as nobody sees, is taller than trees, up, up, up
+            it goes, and yet never grows?</label
+          ><br />
+          <input type="text" name="10" id="q10" />
+        </section>
+
+        <section>
+          <label for="q11"
+            >11. Voiceless it cries, wingless flutters, toothless bites,
+            mouthless mutters</label
+          ><br />
+          <input type="text" name="11" id="q11" />
+        </section>
+
+        <section>
+          <label for="q12"
+            >12. Thirty white horses on a red hill, first they champ, then they
+            stamp, then they stand still</label
+          ><br />
+          <input type="text" name="12" id="q12" />
+        </section>
+
+        <section>
+          <label for="q13"
+            >13. A box without hinges, key, or lid, yet golden treasure inside
+            is hid</label
+          ><br />
+          <input type="text" name="13" id="q13" />
+        </section>
+
+        <section class="submission">
+          <button type="submit">Menta</button>
+          <p id="quizMessage" role="status" aria-live="polite"></p>
+        </section>
+      </form>
+    </main>
+  </body>
+</html>
